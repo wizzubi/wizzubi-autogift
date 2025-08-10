@@ -1,0 +1,123 @@
+Build a production-ready full-stack web application called "Wizzubi AutoGift" with the following specifications:
+
+Frontend: React (mobile-first design, Polish language UI), styled with Tailwind CSS, 9:16 ratio
+
+Backend: Node.js with Express
+
+Database: PostgreSQL (SQLite for demo)
+
+Scheduler: Daily cron job for shipment reminders and order processing
+
+Payments: Stripe integration (mock if no API key)
+
+Emails: SendGrid integration for transactional emails (mock if no API key)
+
+
+
+---
+
+Application description:
+
+Customers can schedule automatic jewelry shipments for specific dates (e.g. Valentine’s Day, Women’s Day, anniversaries). They select a product, shipping date, gift package, optional message, and pay. The system sends email reminders and automatically prepares shipments.
+
+
+---
+
+Frontend requirements:
+
+Assets folder:
+
+/assets/logo-wizzubi.png (gold minimalist logo on white)
+
+/assets/hero.jpg (jewelry collection on velvet background)
+
+/assets/naszyjnik-stella.jpg
+
+/assets/bransoletka-luna.jpg
+
+/assets/pierscionek-nova.jpg
+
+
+Screens:
+
+1. Home: Logo, slogan „Prezenty, o których nie musisz pamiętać”, hero image, service description, button „Zaplanuj wysyłkę”, menu links („Jak to działa”, „Panel klienta”)
+
+
+2. Product selection: Grid of product cards (image, name, price, short description), category filter dropdown, modal with full description and “Wybierz ten produkt” button
+
+
+3. Shipping settings: Date-picker (minimum 3 days ahead), gift package options (Basic, Premium, Concierge), optional message field
+
+
+4. Order summary: Product image, details (date, package, message), total price, “Przejdź do płatności” button
+
+
+5. Payment: Customer data form (name, email, address), payment via Stripe or mock
+
+
+6. Confirmation: Message thanking the user and confirming order storage, link to “Zobacz swoje zamówienia”
+
+
+
+
+
+---
+
+Admin panel:
+
+Order list with edit/delete options (product, date, package, message, status)
+
+Order detail with editable fields and status update
+
+CSV export of today’s shipments
+
+Cron job at 7:00 AM marking orders ready for shipment and emailing admin
+
+
+
+---
+
+Emails (in Polish):
+
+Order confirmation
+
+Reminder 7 days before shipment
+
+Shipment confirmation
+
+
+
+---
+
+Product JSON for frontend:
+
+[
+  { "id": 1, "name": "Naszyjnik Stella", "description": "Subtelny naszyjnik ze stali chirurgicznej w kolorze złotym, idealny na co dzień i na wyjątkowe okazje.", "price": 149.00, "image": "/assets/naszyjnik-stella.jpg" },
+  { "id": 2, "name": "Bransoletka Luna", "description": "Minimalistyczna bransoletka ze stali chirurgicznej w kolorze srebrnym, odporna na zarysowania.", "price": 99.00, "image": "/assets/bransoletka-luna.jpg" },
+  { "id": 3, "name": "Pierścionek Nova", "description": "Elegancki pierścionek w kolorze różowego złota, regulowany rozmiar, doskonały na prezent.", "price": 129.00, "image": "/assets/pierscionek-nova.jpg" }
+]
+
+
+---
+
+Design guidelines:
+
+Colors: gold (#D4AF37), white (#FFFFFF), dark gray (#333333)
+
+Font: Poppins
+
+Minimalistic style with large margins and subtle fade-in animations
+
+Use all assets as image previews in the UI
+
+
+
+---
+
+Extras:
+
+Add a file shoper_integration.md with instructions on connecting to Shoper API instead of mocks
+
+Provide README with instructions on replacing logos/images and enabling real payments
+
+The project should be fully deploy-ready as an MVP
