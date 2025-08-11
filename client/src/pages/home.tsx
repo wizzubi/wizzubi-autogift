@@ -1,8 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
+import { useState } from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 export default function Home() {
   const [, setLocation] = useLocation();
+  const [showHowItWorks, setShowHowItWorks] = useState(false);
 
   return (
     <main className="min-h-screen">
@@ -56,7 +59,11 @@ export default function Home() {
           
           {/* Menu Links */}
           <div className="flex justify-center space-x-8 pt-4">
-            <button className="text-gray-600 font-medium hover:text-gold transition-colors" data-testid="button-how-it-works">
+            <button 
+              onClick={() => setShowHowItWorks(true)}
+              className="text-gray-600 font-medium hover:text-gold transition-colors" 
+              data-testid="button-how-it-works"
+            >
               Jak to działa
             </button>
             <button 
@@ -69,6 +76,111 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* How It Works Modal */}
+      <Dialog open={showHowItWorks} onOpenChange={setShowHowItWorks}>
+        <DialogContent className="max-w-md mx-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold text-center text-gold">
+              Jak działa Wizzubi AutoGift?
+            </DialogTitle>
+          </DialogHeader>
+          
+          <div className="space-y-6 py-4">
+            {/* Step 1 */}
+            <div className="flex items-start space-x-4">
+              <div className="w-8 h-8 bg-gold text-white rounded-full flex items-center justify-center font-bold text-sm">
+                1
+              </div>
+              <div>
+                <h3 className="font-semibold text-gray-900 mb-1">Wybierz biżuterię</h3>
+                <p className="text-sm text-gray-600">
+                  Przeglądaj naszą kolekcję naszyjników, bransoletek i pierścionków. 
+                  Każdy produkt jest starannie dobrany do automatycznych prezentów.
+                </p>
+              </div>
+            </div>
+
+            {/* Step 2 */}
+            <div className="flex items-start space-x-4">
+              <div className="w-8 h-8 bg-gold text-white rounded-full flex items-center justify-center font-bold text-sm">
+                2
+              </div>
+              <div>
+                <h3 className="font-semibold text-gray-900 mb-1">Ustaw datę dostawy</h3>
+                <p className="text-sm text-gray-600">
+                  Wybierz dokładną datę, kiedy prezent ma dotrzeć do odbiorcy. 
+                  Minimalne wyprzedzenie to 3 dni robocze.
+                </p>
+              </div>
+            </div>
+
+            {/* Step 3 */}
+            <div className="flex items-start space-x-4">
+              <div className="w-8 h-8 bg-gold text-white rounded-full flex items-center justify-center font-bold text-sm">
+                3
+              </div>
+              <div>
+                <h3 className="font-semibold text-gray-900 mb-1">Wybierz pakiet prezentowy</h3>
+                <p className="text-sm text-gray-600">
+                  Pakiet Basic (bezpłatny), Premium (+29 zł) lub Concierge (+99 zł) 
+                  z różnymi opcjami opakowania i dostawy.
+                </p>
+              </div>
+            </div>
+
+            {/* Step 4 */}
+            <div className="flex items-start space-x-4">
+              <div className="w-8 h-8 bg-gold text-white rounded-full flex items-center justify-center font-bold text-sm">
+                4
+              </div>
+              <div>
+                <h3 className="font-semibold text-gray-900 mb-1">Zapłać bezpiecznie</h3>
+                <p className="text-sm text-gray-600">
+                  Płatność kartą przez bezpieczny system Stripe. 
+                  Otrzymasz potwierdzenie zamówienia na email.
+                </p>
+              </div>
+            </div>
+
+            {/* Step 5 */}
+            <div className="flex items-start space-x-4">
+              <div className="w-8 h-8 bg-gold text-white rounded-full flex items-center justify-center font-bold text-sm">
+                5
+              </div>
+              <div>
+                <h3 className="font-semibold text-gray-900 mb-1">Automatyczna dostawa</h3>
+                <p className="text-sm text-gray-600">
+                  Wyślemy przypomnienie 7 dni przed datą dostawy. 
+                  Prezent zostanie dostarczony punktualnie w wybranym dniu.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-gold/10 border border-gold/20 rounded-lg p-4 mt-6">
+              <div className="flex items-center space-x-2 mb-2">
+                <i className="fas fa-magic text-gold"></i>
+                <span className="font-semibold text-gold">Magia automatyzacji</span>
+              </div>
+              <p className="text-sm text-gray-700">
+                Po złożeniu zamówienia wszystko dzieje się automatycznie. 
+                Nie musisz pamiętać o ważnych datach - my zadbamy o prezenty za Ciebie!
+              </p>
+            </div>
+
+            <Button 
+              onClick={() => {
+                setShowHowItWorks(false);
+                setLocation('/products');
+              }}
+              className="w-full bg-gold hover:bg-gold/90 text-white font-semibold py-3 rounded-lg mt-4"
+            >
+              <i className="fas fa-arrow-right mr-2"></i>
+              Zacznij teraz
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </main>
   );
 }
