@@ -5,8 +5,13 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { OrderWithRelations } from "@shared/schema";
+import { useToast } from "@/hooks/use-toast";
+import { Download, Package, Clock, CheckCircle } from "lucide-react";
 
 export default function Admin() {
+  const [isExporting, setIsExporting] = useState(false);
+  const { toast } = useToast();
+  
   const { data: allOrders = [], isLoading: isLoadingAll } = useQuery<OrderWithRelations[]>({
     queryKey: ["/api/admin/orders"],
   });
@@ -16,6 +21,7 @@ export default function Admin() {
   });
 
   const handleExportCSV = async () => {
+    setIsExporting(true);
     try {
       const response = await fetch('/api/admin/shipments/export');
       if (response.ok) {
@@ -29,9 +35,23 @@ export default function Admin() {
         a.click();
         window.URL.revokeObjectURL(url);
         document.body.removeChild(a);
+        
+        toast({
+          title: "Eksport zakończony",
+          description: "Plik CSV został pobrany pomyślnie"
+        });
+      } else {
+        throw new Error('Failed to export CSV');
       }
     } catch (error) {
       console.error('Error exporting CSV:', error);
+      toast({
+        title: "Błąd eksportu",
+        description: "Nie udało się pobrać pliku CSV",
+        variant: "destructive"
+      });
+    } finally {
+      setIsExporting(false);
     }
   };
 
@@ -81,11 +101,16 @@ export default function Admin() {
           <h2 className="text-xl font-semibold" data-testid="text-page-title">Panel administratora</h2>
           <Button 
             onClick={handleExportCSV}
-            className="bg-gold text-white px-4 py-2 rounded-lg font-medium text-sm"
+            disabled={isExporting}
+            className="bg-gold hover:bg-gold/90 text-white px-4 py-2 rounded-lg font-medium text-sm disabled:opacity-50"
             data-testid="button-export-csv"
           >
-            <i className="fas fa-download mr-1"></i>
-            CSV
+            {isExporting ? (
+              <div className="animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full mr-2" />
+            ) : (
+              <Download className="w-4 h-4 mr-2" />
+            )}
+            {isExporting ? 'Eksportowanie...' : 'Eksportuj CSV'}
           </Button>
         </div>
         
@@ -107,9 +132,10 @@ export default function Admin() {
         
         {/* Tabs */}
         <Tabs defaultValue="today" className="w-full">
-          <TabsList className="grid w-full grid-cols-2">
+          <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="today" data-testid="tab-today">Dziś</TabsTrigger>
             <TabsTrigger value="all" data-testid="tab-all">Wszystkie</TabsTrigger>
+            <TabsTrigger value="shoper" data-testid="tab-shoper">Shoper</TabsTrigger>
           </TabsList>
           
           <TabsContent value="today" className="mt-4">
@@ -189,6 +215,61 @@ export default function Admin() {
                   ))}
                 </div>
               )}
+            </Card>
+          </TabsContent>
+          
+          <TabsContent value="shoper" className="mt-4">
+            <Card>
+              <div className="p-4 border-b border-gray-100">
+                <h3 className="font-semibold">Integracja Shoper.pl</h3>
+              </div>
+              
+              <div className="p-4 space-y-4">
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                  <h4 className="font-medium text-blue-900 mb-2">Status integracji</h4>
+                  <p className="text-sm text-blue-700 mb-3">
+                    Integracja z Shoper.pl pozwala na automatyczne przekazywanie zamówień, synchronizację produktów i generowanie faktur.
+                  </p>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center">
+                      <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
+                      <span>Serwis Shoper gotowy</span>
+                    </div>
+                    <div className="flex items-center">
+                      <Clock className="w-4 h-4 text-yellow-500 mr-2" />
+                      <span>Wymagana konfiguracja API</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <h4 className="font-medium mb-2">Wymagane zmienne środowiskowe:</h4>
+                  <ul className="text-sm text-gray-600 space-y-1">
+                    <li>• <code className="bg-gray-200 px-1 rounded">SHOPER_API_URL</code> - adres API Twojego sklepu</li>
+                    <li>• <code className="bg-gray-200 px-1 rounded">SHOPER_API_USERNAME</code> - nazwa użytkownika API</li>
+                    <li>• <code className="bg-gray-200 px-1 rounded">SHOPER_API_PASSWORD</code> - hasło API</li>
+                  </ul>
+                </div>
+                
+                <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
+                  <h4 className="font-medium text-amber-900 mb-2">Funkcje po konfiguracji:</h4>
+                  <ul className="text-sm text-amber-700 space-y-1">
+                    <li>✓ Automatyczne przekazywanie zamówień do Shoper</li>
+                    <li>✓ Synchronizacja produktów i cen</li>
+                    <li>✓ Generowanie profesjonalnych faktur</li>
+                    <li>✓ Integracja z systemami płatności Shoper</li>
+                    <li>✓ Śledzenie statusów zamówień</li>
+                  </ul>
+                </div>
+                
+                <Button 
+                  className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                  onClick={() => window.open('https://developers.shoper.pl/', '_blank')}
+                >
+                  <Package className="w-4 h-4 mr-2" />
+                  Dokumentacja Shoper API
+                </Button>
+              </div>
             </Card>
           </TabsContent>
         </Tabs>
