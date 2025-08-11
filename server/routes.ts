@@ -5,6 +5,7 @@ import { storage } from "./storage";
 import { emailService } from "./services/email";
 import { startCronJobs } from "./services/cron";
 import { insertCustomerSchema, insertOrderSchema } from "@shared/schema";
+import { shoperService } from "./services/shoper";
 import { z } from "zod";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || 'sk_test_mock', {
@@ -137,7 +138,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create order
   const createOrderSchema = z.object({
     customer: insertCustomerSchema,
-    order: insertOrderSchema.extend({
+    order: insertOrderSchema.omit({ customerId: true }).extend({
       productId: z.number(),
       shippingDate: z.string(),
       giftPackage: z.enum(['basic', 'premium', 'concierge']),
@@ -179,6 +180,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       if (emailSent) {
         await storage.updateOrderEmailFlags(order.id, { emailConfirmationSent: true });
+      }
+
+      // Create order in Shoper if configured
+      if (shoperService.isConfigured()) {
+        try {
+          const shoperOrderData = shoperService.convertOrderToShoper(order, customer);
+          const shoperOrder = await shoperService.createOrder(shoperOrderData);
+          console.log(`[SHOPER] Order ${order.id} created in Shoper with ID: ${shoperOrder.order_id}`);
+        } catch (shoperError: any) {
+          console.error('[SHOPER] Failed to create order in Shoper:', shoperError.message);
+          // Order continues to exist in our system even if Shoper fails
+        }
       }
 
       res.json(orderWithRelations);
@@ -266,6 +279,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ message: "Error updating order status" });
     }
   });
+
+  // Shoper integration endpoints
+  app.post("/api/admin/sync-shoper", async (req, res) => {
+    try {
+      if (!shoperService.isConfigured()) {
+        return res.status(400).json({ message: "Shoper API is not configured" });
+      }
+      
+      // For now, just return success - full implementation would sync products
+      res.json({ 
+        message: "Shoper sync ready", 
+        configured: shoperService.isConfigured(),
+        note: "Full product sync implementation pending"
+      });
+    } catch (error: any) {
+      res.status(500).json({ message: "Sync failed: " + error.message });
+    }
+  });
+
+  app.get("/api/admin/shoper-status", async (req, res) => {
+    res.json({
+      configured: shoperService.isConfigured(),
+      baseUrl: process.env.SHOPER_API_URL || null
+    });
+  });
+
+  // Start cron jobs
+  startCronJobs(storage, emailService);
 
   const httpServer = createServer(app);
   return httpServer;
