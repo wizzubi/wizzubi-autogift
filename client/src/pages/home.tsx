@@ -79,22 +79,22 @@ export default function Home() {
 
       {/* How It Works Modal */}
       <Dialog open={showHowItWorks} onOpenChange={setShowHowItWorks}>
-        <DialogContent className="max-w-md mx-auto">
-          <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-center text-gold">
+        <DialogContent className="max-w-md mx-auto max-h-[85vh] overflow-hidden flex flex-col p-4 sm:p-6">
+          <DialogHeader className="flex-shrink-0 pb-2">
+            <DialogTitle className="text-lg sm:text-xl font-bold text-center text-gold">
               Jak działa Wizzubi AutoGift?
             </DialogTitle>
           </DialogHeader>
           
-          <div className="space-y-6 py-4">
+          <div className="space-y-4 sm:space-y-6 py-2 overflow-y-auto flex-1 scrollbar-thin scrollbar-thumb-gold/20">
             {/* Step 1 */}
-            <div className="flex items-start space-x-4">
-              <div className="w-8 h-8 bg-gold text-white rounded-full flex items-center justify-center font-bold text-sm">
+            <div className="flex items-start space-x-3">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 bg-gold text-white rounded-full flex items-center justify-center font-bold text-xs sm:text-sm flex-shrink-0">
                 1
               </div>
-              <div>
-                <h3 className="font-semibold text-gray-900 mb-1">Wybierz biżuterię</h3>
-                <p className="text-sm text-gray-600">
+              <div className="flex-1">
+                <h3 className="font-semibold text-gray-900 mb-1 text-sm sm:text-base">Wybierz biżuterię</h3>
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                   Przeglądaj naszą kolekcję naszyjników, bransoletek i pierścionków. 
                   Każdy produkt jest starannie dobrany do automatycznych prezentów.
                 </p>
@@ -102,13 +102,13 @@ export default function Home() {
             </div>
 
             {/* Step 2 */}
-            <div className="flex items-start space-x-4">
-              <div className="w-8 h-8 bg-gold text-white rounded-full flex items-center justify-center font-bold text-sm">
+            <div className="flex items-start space-x-3">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 bg-gold text-white rounded-full flex items-center justify-center font-bold text-xs sm:text-sm flex-shrink-0">
                 2
               </div>
-              <div>
-                <h3 className="font-semibold text-gray-900 mb-1">Ustaw datę dostawy</h3>
-                <p className="text-sm text-gray-600">
+              <div className="flex-1">
+                <h3 className="font-semibold text-gray-900 mb-1 text-sm sm:text-base">Ustaw datę dostawy</h3>
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                   Wybierz dokładną datę, kiedy prezent ma dotrzeć do odbiorcy. 
                   Minimalne wyprzedzenie to 3 dni robocze.
                 </p>
@@ -116,13 +116,13 @@ export default function Home() {
             </div>
 
             {/* Step 3 */}
-            <div className="flex items-start space-x-4">
-              <div className="w-8 h-8 bg-gold text-white rounded-full flex items-center justify-center font-bold text-sm">
+            <div className="flex items-start space-x-3">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 bg-gold text-white rounded-full flex items-center justify-center font-bold text-xs sm:text-sm flex-shrink-0">
                 3
               </div>
-              <div>
-                <h3 className="font-semibold text-gray-900 mb-1">Wybierz pakiet prezentowy</h3>
-                <p className="text-sm text-gray-600">
+              <div className="flex-1">
+                <h3 className="font-semibold text-gray-900 mb-1 text-sm sm:text-base">Wybierz pakiet prezentowy</h3>
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                   Pakiet Basic (bezpłatny), Premium (+29 zł) lub Concierge (+99 zł) 
                   z różnymi opcjami opakowania i dostawy.
                 </p>
@@ -130,13 +130,13 @@ export default function Home() {
             </div>
 
             {/* Step 4 */}
-            <div className="flex items-start space-x-4">
-              <div className="w-8 h-8 bg-gold text-white rounded-full flex items-center justify-center font-bold text-sm">
+            <div className="flex items-start space-x-3">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 bg-gold text-white rounded-full flex items-center justify-center font-bold text-xs sm:text-sm flex-shrink-0">
                 4
               </div>
-              <div>
-                <h3 className="font-semibold text-gray-900 mb-1">Zapłać bezpiecznie</h3>
-                <p className="text-sm text-gray-600">
+              <div className="flex-1">
+                <h3 className="font-semibold text-gray-900 mb-1 text-sm sm:text-base">Zapłać bezpiecznie</h3>
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                   Płatność kartą przez bezpieczny system Stripe. 
                   Otrzymasz potwierdzenie zamówienia na email.
                 </p>
@@ -144,25 +144,25 @@ export default function Home() {
             </div>
 
             {/* Step 5 */}
-            <div className="flex items-start space-x-4">
-              <div className="w-8 h-8 bg-gold text-white rounded-full flex items-center justify-center font-bold text-sm">
+            <div className="flex items-start space-x-3">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 bg-gold text-white rounded-full flex items-center justify-center font-bold text-xs sm:text-sm flex-shrink-0">
                 5
               </div>
-              <div>
-                <h3 className="font-semibold text-gray-900 mb-1">Automatyczna dostawa</h3>
-                <p className="text-sm text-gray-600">
+              <div className="flex-1">
+                <h3 className="font-semibold text-gray-900 mb-1 text-sm sm:text-base">Automatyczna dostawa</h3>
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                   Wyślemy przypomnienie 7 dni przed datą dostawy. 
                   Prezent zostanie dostarczony punktualnie w wybranym dniu.
                 </p>
               </div>
             </div>
 
-            <div className="bg-gold/10 border border-gold/20 rounded-lg p-4 mt-6">
+            <div className="bg-gold/10 border border-gold/20 rounded-lg p-3 sm:p-4 mt-4 sm:mt-6">
               <div className="flex items-center space-x-2 mb-2">
-                <i className="fas fa-magic text-gold"></i>
-                <span className="font-semibold text-gold">Magia automatyzacji</span>
+                <i className="fas fa-magic text-gold text-sm"></i>
+                <span className="font-semibold text-gold text-sm sm:text-base">Magia automatyzacji</span>
               </div>
-              <p className="text-sm text-gray-700">
+              <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
                 Po złożeniu zamówienia wszystko dzieje się automatycznie. 
                 Nie musisz pamiętać o ważnych datach - my zadbamy o prezenty za Ciebie!
               </p>
@@ -173,7 +173,7 @@ export default function Home() {
                 setShowHowItWorks(false);
                 setLocation('/products');
               }}
-              className="w-full bg-gold hover:bg-gold/90 text-white font-semibold py-3 rounded-lg mt-4"
+              className="w-full bg-gold hover:bg-gold/90 text-white font-semibold py-3 rounded-lg mt-4 flex-shrink-0 text-sm sm:text-base"
             >
               <i className="fas fa-arrow-right mr-2"></i>
               Zacznij teraz
